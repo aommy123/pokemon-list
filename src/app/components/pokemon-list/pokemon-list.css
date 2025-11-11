@@ -1,0 +1,314 @@
+/* Pokemon List Component Styles */
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(147, 51, 234, 0.7);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+
+/* Global card hover effect */
+:host ::ng-deep {
+  /* Dialog customization - Enhanced */
+  .p-dialog {
+    background: #ffffff !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(200, 200, 200, 0.5) !important;
+    animation: slideInScale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background-color: #ffffff !important;
+  }
+
+  .p-dialog.bg-white {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+
+  .p-dialog.max-w-2xl {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+
+  .p-dialog-mask {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(51, 65, 85, 0.7) 100%) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: fadeInUp 0.3s ease-out;
+  }
+
+  .p-dialog-header {
+    background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+    color: white;
+    font-weight: 700;
+    border-radius: 1rem 1rem 0 0;
+    padding: 1.5rem;
+    font-size: 1.125rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+  }
+
+  .p-dialog-title {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+  }
+
+  .p-dialog-close {
+    color: white;
+    opacity: 0.8;
+    transition: all 0.2s;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .p-dialog-close:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 0.5rem;
+    transform: rotate(90deg);
+  }
+
+  .p-dialog-content {
+    padding: 1.5rem;
+    background: #ffffff !important;
+  }
+
+  .p-dialog-footer {
+    padding: 1rem 1.5rem;
+    background: #ffffff !important;
+    border-top: 2px solid #f1f5f9;
+    border-radius: 0 0 1rem 1rem;
+  }
+
+  /* Button customization */
+  .p-button {
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .p-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .p-button:hover:not(:disabled)::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  .p-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .p-button:active:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  /* Progress bar customization */
+  .p-progressbar {
+    background-color: #f3f4f6;
+    border-radius: 9999px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  .p-progressbar .p-progressbar-value {
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #3b82f6, #9333ea);
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 10px rgba(147, 51, 234, 0.5);
+  }
+
+  /* Toast customization */
+  .p-toast-message {
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  .p-toast-message.p-toast-message-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  }
+
+  .p-toast-message.p-toast-message-error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  }
+
+  .p-toast-message.p-toast-message-info {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  }
+
+  .p-toast-message.p-toast-message-warn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  }
+
+  .p-toast-message .p-toast-message-content .p-toast-detail {
+    color: white;
+  }
+
+  .p-toast-message .p-toast-message-content .p-toast-summary {
+    color: white;
+    font-weight: 600;
+  }
+
+  .p-toast-close-icon {
+    color: white;
+  }
+
+  /* PrimeIcons integration */
+  .pi {
+    font-size: 1.1em;
+  }
+
+  /* Custom Pokemon dialog background */
+  .pokemon-detail-dialog .p-dialog {
+    background: #ffffff !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(200, 200, 200, 0.5) !important;
+  }
+
+  .pokemon-detail-dialog .p-dialog-content {
+    background: #ffffff !important;
+    position: relative;
+  }
+
+  /* Decorative background pattern for dialog content */
+  .pokemon-dialog-content {
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(147, 51, 234, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 40% 20%, rgba(236, 72, 153, 0.03) 0%, transparent 50%);
+    background-size: 200% 200%;
+    border-radius: 1rem;
+    position: relative;
+  }
+
+  .pokemon-detail-dialog .p-dialog-footer {
+    background: #ffffff !important;
+    border-top: 2px solid rgba(200, 210, 230, 0.3);
+  }
+}
+
+/* Card entrance animation */
+.grid > div {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.grid > div:nth-child(1) { animation-delay: 0.05s; }
+.grid > div:nth-child(2) { animation-delay: 0.1s; }
+.grid > div:nth-child(3) { animation-delay: 0.15s; }
+.grid > div:nth-child(4) { animation-delay: 0.2s; }
+.grid > div:nth-child(5) { animation-delay: 0.25s; }
+.grid > div:nth-child(6) { animation-delay: 0.3s; }
+.grid > div:nth-child(7) { animation-delay: 0.35s; }
+.grid > div:nth-child(8) { animation-delay: 0.4s; }
+.grid > div:nth-child(9) { animation-delay: 0.45s; }
+.grid > div:nth-child(n+10) { animation-delay: 0.5s; }
+
+/* Enhanced visuals for type badges */
+.capitalize {
+  text-transform: capitalize;
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Stat bars with animation */
+[data-value] {
+  animation: slideInRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  :host ::ng-deep .p-dialog {
+    width: 100% !important;
+    margin: 1rem;
+  }
+
+  :host ::ng-deep .p-dialog-content {
+    padding: 1rem;
+  }
+
+  :host ::ng-deep .p-dialog-header {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,276 @@
+<!-- Toast Notification -->
+<p-toast></p-toast>
+
+<!-- Header Section -->
+<div class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Title & Controls -->
+    <div class="mb-8">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            Pokédex
+          </h1>
+          <p class="text-gray-600 mt-1">Explore and discover Pokémon details</p>
+        </div>
+        <button 
+          pButton 
+          type="button" 
+          label="Reload" 
+          icon="pi pi-refresh" 
+          [loading]="loading"
+          [disabled]="loading"
+          (click)="loadPokemons()"
+          class="!bg-gradient-to-r !from-blue-600 !to-purple-600 !border-0 !rounded-lg !shadow-lg hover:!shadow-xl transition-all duration-200">
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let i of [1,2,3,4,5,6]" class="animate-pulse">
+        <div class="bg-white rounded-lg p-6 shadow-md h-64"></div>
+      </div>
+    </div>
+
+    <!-- Pokemon Grid -->
+    <div *ngIf="!loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div 
+        *ngFor="let pokemon of pokemons" 
+        class="group bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden hover:scale-105 cursor-pointer transform"
+        (click)="showDetail(pokemon)">
+        
+        <!-- Card Header with ID Badge -->
+        <div class="relative bg-gradient-to-r from-blue-400 to-purple-400 h-24 p-4 flex items-end justify-between">
+          <span class="bg-yellow-400 text-gray-800 font-bold px-3 py-1 rounded-full text-sm">
+            #{{pokemon.id | number: '3.0-0'}}
+          </span>
+          <span class="text-white text-xs font-semibold opacity-75">{{pokemon.types[0] | uppercase}}</span>
+        </div>
+
+        <!-- Card Body -->
+        <div class="p-6">
+          <!-- Sprite -->
+          <div class="flex justify-center mb-4 min-h-24">
+            <img 
+              *ngIf="pokemon.sprite" 
+              [src]="pokemon.sprite" 
+              [alt]="pokemon.name"
+              class="h-24 w-24 object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-300"/>
+          </div>
+
+          <!-- Name -->
+          <h3 class="text-xl font-bold text-gray-800 capitalize text-center mb-3">
+            {{pokemon.name}}
+          </h3>
+
+          <!-- Types -->
+          <div class="flex gap-2 justify-center flex-wrap mb-4">
+            <span 
+              *ngFor="let type of pokemon.types" 
+              [ngClass]="getTypeColor(type)"
+              class="px-3 py-1 rounded-full text-xs font-semibold text-white">
+              {{type}}
+            </span>
+          </div>
+
+          <!-- Stats Preview -->
+          <div class="border-t pt-4">
+            <p class="text-xs font-semibold text-gray-600 mb-2 uppercase">Top Stats</p>
+            <div class="space-y-2">
+              <div *ngFor="let stat of pokemon.stats | slice:0:3" class="flex justify-between items-center">
+                <span class="text-xs text-gray-600 capitalize">{{stat.name}}</span>
+                <div class="w-20 bg-gray-200 rounded-full h-1.5 overflow-hidden">
+                  <div 
+                    class="h-full bg-gradient-to-r from-blue-500 to-purple-500"
+                    [style.width.%]="stat.value / 2">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <button 
+            pButton 
+            type="button" 
+            label="View Details" 
+            icon="pi pi-arrow-right"
+            (click)="showDetail(pokemon); $event.stopPropagation()"
+            class="w-full mt-4 !bg-gradient-to-r !from-blue-500 !to-purple-500 !border-0 !rounded-lg !text-white hover:!shadow-lg transition-all duration-200">
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && pokemons.length === 0" class="text-center py-16">
+      <i class="pi pi-inbox text-6xl text-gray-300 mb-4"></i>
+      <p class="text-2xl font-semibold text-gray-500 mb-2">No Pokémon found</p>
+      <p class="text-gray-400 mb-6">Try reloading or check your connection</p>
+      <button 
+        pButton 
+        type="button" 
+        label="Reload" 
+        icon="pi pi-refresh"
+        (click)="loadPokemons()"
+        class="!bg-blue-600 !border-0 !rounded-lg">
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Dialog Modal -->
+<p-dialog 
+  [(visible)]="displayDialog" 
+  [modal]="true" 
+  [style]="{width: '100%', 'background': 'white'}"
+  [styleClass]="'max-w-2xl rounded-2xl pokemon-detail-dialog bg-white'"
+  [header]="(selectedPokemon?.name ?? 'Pokemon') | uppercase"
+  [closeOnEscape]="true"
+  [showHeader]="true"
+  [blockScroll]="true"
+  [maximizable]="false">
+  
+  <div *ngIf="selectedPokemon" class="space-y-6 pokemon-dialog-content">
+    <!-- Gradient Header with Sprite -->
+    <div class="relative -mx-6 -mt-6 mb-6 bg-gradient-to-br from-blue-400 via-purple-400 to-pink-400 rounded-t-2xl p-8 text-white overflow-hidden">
+      <!-- Decorative background elements -->
+      <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
+      <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full -ml-24 -mb-24"></div>
+      
+      <div class="relative flex flex-col sm:flex-row items-center gap-8">
+        <!-- Sprite Container -->
+        <div class="flex-shrink-0 relative">
+          <div class="absolute inset-0 bg-white/20 rounded-2xl blur-xl -m-4"></div>
+          <div class="relative bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/30">
+            <img 
+              *ngIf="selectedPokemon.sprite" 
+              [src]="selectedPokemon.sprite" 
+              [alt]="selectedPokemon.name"
+              class="h-40 w-40 object-contain drop-shadow-2xl filter brightness-110"/>
+          </div>
+        </div>
+        
+        <!-- Info Section -->
+        <div class="flex-1 text-center sm:text-left">
+          <h2 class="text-4xl font-black mb-4 drop-shadow-lg">{{selectedPokemon.name | uppercase}}</h2>
+          
+          <!-- ID Badge -->
+          <div class="inline-block bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-6 py-2 mb-4">
+            <span class="text-lg font-bold">#{{selectedPokemon.id | number: '3.0-0'}}</span>
+          </div>
+          
+          <!-- Types -->
+          <div class="flex gap-3 justify-center sm:justify-start flex-wrap mt-4">
+            <span 
+              *ngFor="let type of selectedPokemon.types"
+              [ngClass]="getTypeColor(type)"
+              class="px-4 py-2 rounded-full text-sm font-bold text-white shadow-lg backdrop-blur-sm border border-white/30">
+              {{type | uppercase}}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Grid Section -->
+    <div class="px-2">
+      <div class="flex items-center gap-2 mb-6">
+        <div class="w-1 h-8 bg-gradient-to-b from-blue-500 to-purple-500 rounded-full"></div>
+        <h3 class="text-2xl font-bold text-gray-800">Base Stats</h3>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div *ngFor="let stat of selectedPokemon.stats" class="group">
+          <!-- Stat Name and Value -->
+          <div class="flex justify-between items-center mb-2">
+            <span class="font-bold text-gray-700 capitalize text-sm sm:text-base">
+              {{stat.name}}
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl font-black bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+                {{stat.value}}
+              </span>
+              <span class="text-xs text-gray-500 font-semibold">/255</span>
+            </div>
+          </div>
+          
+          <!-- Progress Bar with Animation -->
+          <div class="relative h-3 bg-gradient-to-r from-gray-200 to-gray-100 rounded-full overflow-hidden shadow-sm">
+            <div 
+              class="h-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full transition-all duration-700 ease-out origin-left group-hover:shadow-lg group-hover:shadow-purple-400/50"
+              [style.width.%]="stat.value / 2.55"
+              [attr.data-value]="stat.value">
+            </div>
+            <!-- Shine effect -->
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out"></div>
+          </div>
+          
+          <!-- Stat Range -->
+          <div class="text-xs text-gray-500 mt-1">
+            <span *ngIf="stat.value < 85" class="text-red-500 font-semibold">● Low</span>
+            <span *ngIf="stat.value >= 85 && stat.value < 110" class="text-yellow-500 font-semibold">● Medium</span>
+            <span *ngIf="stat.value >= 110" class="text-green-500 font-semibold">● High</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Stats Card -->
+      <div class="mt-8 bg-gradient-to-br from-blue-50 to-purple-50 border-2 border-blue-200 rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm font-semibold uppercase tracking-widest mb-1">Total Base Stat</p>
+            <p class="text-4xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              {{getTotalStats(selectedPokemon) | number}}
+            </p>
+          </div>
+          <div class="text-6xl opacity-20">
+            <i class="pi pi-chart-bar"></i>
+          </div>
+        </div>
+        
+        <!-- Average Stat -->
+        <div class="mt-4 pt-4 border-t border-blue-200">
+          <p class="text-xs text-gray-600 mb-2">Average per stat:</p>
+          <div class="flex items-center gap-2">
+            <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+              <div 
+                class="h-full bg-gradient-to-r from-blue-400 to-purple-400"
+                [style.width.%]="(getTotalStats(selectedPokemon) / 6) / 2.55">
+              </div>
+            </div>
+            <span class="font-bold text-gray-700">{{(getTotalStats(selectedPokemon) / 6) | number: '1.0-0'}}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pokemon Description Card -->
+      <div class="mt-6 bg-gradient-to-r from-purple-50 to-pink-50 border-l-4 border-purple-500 rounded-lg p-4 sm:p-6">
+        <p class="text-sm text-gray-700">
+          <span class="font-bold text-purple-600">ID:</span> 
+          <span class="ml-2">{{selectedPokemon.id | number}}</span>
+        </p>
+        <p class="text-sm text-gray-700 mt-2">
+          <span class="font-bold text-purple-600">Type(s):</span> 
+          <span class="ml-2">{{selectedPokemon.types.join(', ') | titlecase}}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog Footer -->
+  <ng-template pTemplate="footer">
+    <div class="flex gap-3 justify-end">
+      <button 
+        pButton 
+        type="button" 
+        label="Close" 
+        icon="pi pi-times"
+        (click)="displayDialog = false"
+        class="!bg-gradient-to-r !from-gray-500 !to-gray-600 !border-0 !rounded-lg !shadow-lg hover:!shadow-xl hover:!from-gray-600 hover:!to-gray-700 transition-all duration-200">
+      </button>
+    </div>
+  </ng-template>
+</p-dialog>

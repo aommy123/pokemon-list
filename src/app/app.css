@@ -1,0 +1,191 @@
+/* App Global Styles */
+
+:root {
+  --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+  --secondary-gradient: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+}
+
+/* Typography */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #9333ea);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb, #7e22ce);
+}
+
+/* Global animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Utility classes */
+.gradient-text {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: var(--primary-gradient);
+}
+
+/* Smooth page transitions */
+app-root {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Focus visible styles for accessibility */
+*:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline-offset: 0;
+}
+
+/* Selection color */
+::selection {
+  background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+  color: white;
+}
+
+::-moz-selection {
+  background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+  color: white;
+}
+
+/* PrimeNG overrides for consistency */
+:host ::ng-deep {
+  /* Dialog styling */
+  .p-dialog {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+  }
+
+  .p-dialog-content {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+  }
+
+  .p-dialog-footer {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+  }
+
+  .p-dialog-header {
+    background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%) !important;
+    color: white !important;
+  }
+
+  /* Ensure consistent spacing */
+  .p-component {
+    font-family: inherit;
+  }
+
+  /* Disabled state styling */
+  .p-disabled,
+  .p-component:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* Responsive text sizing */
+  h1 {
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 4vw, 1.875rem);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: clamp(1.125rem, 3vw, 1.5rem);
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 600;
+  }
+
+  /* Error styling */
+  .error {
+    color: #ef4444;
+    font-weight: 600;
+  }
+
+  /* Success styling */
+  .success {
+    color: #10b981;
+    font-weight: 600;
+  }
+
+  /* Loading state */
+  .loading {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+  }
+
+  button,
+  .no-print {
+    display: none;
+  }
+}
